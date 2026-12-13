@@ -6,6 +6,7 @@
             "sdkconfig_append": [
                 "CONFIG_SR_WN_WN9_ALEXA=y",
                 "CONFIG_SR_WN_WN9_NIHAOXIAOZHI_TTS=n",
+                "CONFIG_SD_CARD_ENABLE=y",
                 "CONFIG_USE_ONLINE_MUSIC=y"
             ]
         }
