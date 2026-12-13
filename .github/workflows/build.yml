@@ -15,23 +15,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install jq
         run: sudo apt-get update && sudo apt-get install -y jq
 
-      - id: list
-        name: Get all variant list
-        run: |
-          echo "all_variants=$(python scripts/release.py --list-boards --json)" >> $GITHUB_OUTPUT
-
       - id: select
         name: Select target board
-        env:
-          ALL_VARIANTS: ${{ steps.list.outputs.all_variants }}
         run: |
-          FILTERED=$(echo "$ALL_VARIANTS" | jq -c 'map(select(.board == "sp-esp32-s3-1.54-muma"))')
+          ALL_VARIANTS=$(python scripts/release.py --list-boards --json)
+          echo "All boards: $ALL_VARIANTS"
+          FILTERED=$(echo "$ALL_VARIANTS" | jq -c 'map(select(.board | contains("muma")))')
+          echo "Selected: $FILTERED"
           echo "variants=$FILTERED" >> $GITHUB_OUTPUT
 
   build:
