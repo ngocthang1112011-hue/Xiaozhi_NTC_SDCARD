@@ -530,12 +530,13 @@ void Application::InitializeProtocol() {
             ESP_LOGI(TAG, "Media is playing, keeping PERFORMANCE power level.");
         }
 
-        Schedule([this]() {
+              Schedule([this]() {
             auto display = Board::GetInstance().GetDisplay();
             display->SetChatMessage("system", "");
             SetDeviceState(kDeviceStateIdle);
+        
         });
-    });
+
     
     protocol_->OnIncomingJson([this, display](const cJSON* root) {
         auto type = cJSON_GetObjectItem(root, "type");
