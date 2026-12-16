@@ -719,11 +719,12 @@ void Application::HandleToggleChatEvent() {
         }
 
         SetListeningMode(aec_mode_ == kAecOff ? kListeningModeAutoStop : kListeningModeRealtime);
-    } else if (state == kDeviceStateSpeaking) {
-        AbortSpeaking(kAbortReasonNone);
+        } else if (state == kDeviceStateSpeaking) {
+        // Bỏ qua kích cảm biến khi robot đang nói
     } else if (state == kDeviceStateListening) {
-        protocol_->CloseAudioChannel();
+        // Bỏ qua kích cảm biến khi robot đang nghe khách
     }
+
 }
 
 void Application::HandleStartListeningEvent() {
