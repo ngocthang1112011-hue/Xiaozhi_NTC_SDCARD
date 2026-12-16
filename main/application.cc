@@ -92,8 +92,12 @@ void Application::Initialize() {
         xEventGroupSetBits(event_group_, MAIN_EVENT_WAKE_WORD_DETECTED);
     };
    callbacks.on_vad_change = [this](bool speaking) {
-        if (speaking) {
-            xEventGroupSetBits(event_group_, MAIN_EVENT_TOGGLE_CHAT);
+        if (speaking && GetDeviceState() == kDeviceStateIdle) {
+            Schedule([this]() {
+                if (GetDeviceState() == kDeviceStateIdle) {
+                    HandleToggleChatEvent();
+                }
+            });
         }
         xEventGroupSetBits(event_group_, MAIN_EVENT_VAD_CHANGE);
     };
@@ -829,7 +833,7 @@ void Application::HandleStateChangedEvent() {
     
     switch (new_state) {
         case kDeviceStateUnknown:
-        case kDeviceStateIdle:
+         case kDeviceStateIdle:
             display->SetStatus(Lang::Strings::STANDBY);
             display->SetEmotion("neutral");
             audio_service_.EnableVoiceProcessing(true);
@@ -843,6 +847,8 @@ void Application::HandleStateChangedEvent() {
         case kDeviceStateListening:
             display->SetStatus(Lang::Strings::LISTENING);
             display->SetEmotion("neutral");
+            audio_service_.EnableVoiceProcessing(true);
+            audio_service_.EnableWakeWordDetection(false);
 
             if (!audio_service_.IsAudioProcessorRunning()) {
                 protocol_->SendStartListening(listening_mode_);
