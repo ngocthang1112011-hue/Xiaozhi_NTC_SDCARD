@@ -849,6 +849,8 @@ void Application::HandleStateChangedEvent() {
             display->SetEmotion("neutral");
             audio_service_.EnableVoiceProcessing(true);
             audio_service_.EnableWakeWordDetection(false);
+            protocol_->SendStartListening(listening_mode_);
+            break;
 
             if (!audio_service_.IsAudioProcessorRunning()) {
                 protocol_->SendStartListening(listening_mode_);
